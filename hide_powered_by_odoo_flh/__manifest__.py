@@ -1,7 +1,7 @@
 {
     "name": "Hide Powered by Odoo (FLH)",
     "summary": "Hide Powered by Odoo in Login, Website and POS",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Extra Tools",
     "author": "WaiYan-DEVJ@K3R, FourLeafHouse",
     "license": "LGPL-3",

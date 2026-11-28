@@ -7,7 +7,7 @@ from odoo.http import request
 
 class Controller(http.Controller):
 
-    @http.route('/api/version-check', type='json', auth='public', methods=['POST'], csrf=False)
+    @http.route('/api/version-check', type='jsonrpc', auth='public', methods=['POST'], csrf=False)
     def mobile_app_version_check(self, **kw):
         platform = kw.get('platform')
         data = { 'isSuccess': True,'message': 'Success'}
@@ -27,7 +27,7 @@ class Controller(http.Controller):
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.77 Safari/537.36'
                 }
 
-                response = requests.get(url, headers=headers)
+                response = requests.get(url, headers=headers, timeout=10)
                 match = re.search(r'\[\[\["([0-9]+(?:\.[0-9]+)+)"\]\]', response.text)
                 if match:
                     data.update({
@@ -42,7 +42,7 @@ class Controller(http.Controller):
 
             elif platform == 'ios':
                 url = f'https://itunes.apple.com/lookup?bundleId={package_name_ios}&country=us'
-                response = requests.get(url)
+                response = requests.get(url, timeout=10)
 
                 if response.status_code == 200 and response.json()['results']:
                     result = response.json()['results'][0]
