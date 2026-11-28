@@ -1,0 +1,35 @@
+<section class="container py-4">
+    <h1>Cost Change Journal Entry</h1>
+    <p>Record a manual product cost change in the general ledger as soon as you save it.
+        Standard Price and Average Cost (AVCO) products support individual and batch edits.</p>
+
+    <h2>From product cost to posted entry</h2>
+    <p>Five units of Oak Desk Shelf are on hand. Raising the unit cost from $10 to $12
+        adds $10 to inventory value.</p>
+    <img src="product.png" class="img-fluid mb-3" alt="Oak Desk Shelf with five units on hand and a unit cost of 12 dollars"/>
+    <p>The entry debits Stock Valuation and credits its configured Variation account by $10.
+        A decrease reverses the entry. Each entry identifies the product, user and old and new costs.</p>
+    <img src="journal.png" class="img-fluid mb-3" alt="Posted journal entry with a 10 dollar debit and matching credit for Oak Desk Shelf"/>
+
+    <h2>Set up your company</h2>
+    <ol>
+        <li>In Accounting settings, configure the Stock Journal, Stock Valuation account and its Variation account.
+            A stock journal or valuation account configured on the product category takes precedence.</li>
+        <li>In Inventory settings, under Valuation, review <strong>Post Cost Change Entries</strong>.
+            It is enabled by default for each company. Turn it off for a company that books adjustments only at closing.</li>
+        <li>Use an account with permission to edit the product cost and post journal entries.
+            Open the product, change its cost and save. Find the posted entry by its product reference in Accounting.</li>
+    </ol>
+
+    <h2>Which changes create entries?</h2>
+    <ul>
+        <li>Changing an existing cost to or from zero is supported. A batch edit calculates each product separately.</li>
+        <li>For regular products, the amount is the unit cost difference multiplied by company-valued stock.
+            Other companies' quantities and third-party consignment stock are excluded.</li>
+        <li>For products valued by lot, the entry uses the change in the product's lot-based inventory value.</li>
+        <li>FIFO products, unchanged costs, and amounts that round to zero in company currency produce no entry.
+            Odoo's automatic receipt-driven AVCO updates and direct edits on a lot are outside the manual product cost flow.</li>
+        <li>Periodic and Perpetual valuation are supported. Stock closing accounts for the amounts already posted
+            and books remaining differences, including unrelated receipts or bills.</li>
+    </ul>
+</section>

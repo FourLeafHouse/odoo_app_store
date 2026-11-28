@@ -1,0 +1,15 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.cost.change.entries</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock_account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="valuation_setting_container" position="inside">
+                <setting id="post_cost_change_entries" company_dependent="1"
+                         help="Post the change in inventory value when you manually edit a Standard or Average Cost product.">
+                    <field name="post_cost_change_entries"/>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>
