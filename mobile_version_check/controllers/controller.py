@@ -11,10 +11,12 @@ class Controller(http.Controller):
     def mobile_app_version_check(self, **kw):
         platform = kw.get('platform')
         data = { 'isSuccess': True,'message': 'Success'}
-        package_name_android = request.env['ir.config_parameter'].sudo().get_param('android_package_name')
-        package_name_ios = request.env['ir.config_parameter'].sudo().get_param('ios_package_name')
-        force_update = request.env['ir.config_parameter'].sudo().get_param('force_update')
-        if package_name_android == False or package_name_ios == False:
+        params = request.env['ir.config_parameter'].sudo()
+        package_name_android = params.get_str('android_package_name')
+        package_name_ios = params.get_str('ios_package_name')
+        # Existing mobile clients receive the string "True" when enabled and false otherwise.
+        force_update = 'True' if params.get_bool('force_update') else False
+        if not package_name_android or not package_name_ios:
             return {
                 'isSuccess': False,
                 'message': "Error: Android or iOS package name not configured"
