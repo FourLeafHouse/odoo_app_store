@@ -1,0 +1,25 @@
+<section class="container py-4">
+    <h1>POS Receipt Customer Name</h1>
+    <p>Add a Customer label before the selected customer's name in the receipt header in Odoo 20 Point of Sale.
+       For a walk-in sale, the receipt skips the customer line.</p>
+    <figure class="my-4">
+        <img src="receipt.png" class="img-fluid border" alt="POS receipt showing Customer: Azure Interior below the cashier name"/>
+        <figcaption class="mt-2">Original receipt for Azure Interior. Compare the order number with the reprint below.</figcaption>
+    </figure>
+    <h2>Use at checkout</h2>
+    <p>Install the module and reopen Point of Sale. Select a customer on an order and complete
+       the payment. The name appears in both the receipt preview and the printed receipt.</p>
+    <h2>Walk-in sale</h2>
+    <p>Complete the sale with the customer field empty. The receipt lists the purchased items and total.</p>
+    <figure class="my-4">
+        <img src="walk_in_receipt.png" class="img-fluid border" alt="Walk-in receipt with two units and no customer line"/>
+        <figcaption class="mt-2">A walk-in sale with two units.</figcaption>
+    </figure>
+    <h2>Reprint a receipt</h2>
+    <p>Open Orders, select the original sale and print its receipt. The receipt uses the customer
+       linked to that sale, even when another customer is selected on the current order.</p>
+    <figure class="my-4">
+        <img src="reprint_receipt.png" class="img-fluid border" alt="Reprinted receipt with Azure Interior and the original order number"/>
+        <figcaption class="mt-2">Brandon Freeman was selected on the current order. The reprint shows Azure Interior, the customer on the original sale.</figcaption>
+    </figure>
+</section>

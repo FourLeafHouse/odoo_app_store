@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="order_receipt_header" inherit_id="point_of_sale.pos_order_receipt_header">
+        <xpath expr="//tr[@name='partner_details']//span[@t-out=&quot;partner.get('name')&quot;]" position="before">
+            <span t-if="partner.get('name')" class="pos-receipt-customer-label">Customer: </span>
+        </xpath>
+        <xpath expr="//div[@name='partner_info']/t[@t-elif]//span[@t-out=&quot;partner.get('name')&quot;]" position="before">
+            <span t-if="partner.get('name')" class="pos-receipt-customer-label">Customer: </span>
+        </xpath>
+    </template>
+</odoo>
