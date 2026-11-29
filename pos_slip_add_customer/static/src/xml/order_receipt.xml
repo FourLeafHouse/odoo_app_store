@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_slip_add_customer.OrderReceipt"
+       t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//ReceiptHeader" position="after">
+            <div t-if="props.data.customer_name" class="pos-receipt-customer text-break">
+                Customer: <t t-esc="props.data.customer_name"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
